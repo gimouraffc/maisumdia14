@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dia Perfeito</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+</html>
+<body>
+<style>
+
+body {
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(to right, #ffdde1, #ee9ca7);
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+.tabs .tab {
+  display: none;
+  animation: fadeIn 0.5s;
+}
+
+.tabs .tab.active {
+  display: block;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.options button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  background: #fff;
+  color: #ff6f61;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.options button:hover {
+  background: #ffe3e0;
+}
+
+.options button.selected {
+  background: #ff6f61;
+  color: #fff;
+}
+
+.next {
+  margin-top: 20px;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 25px;
+  background: #fff;
+  color: #ff6f61;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.next:hover {
+  background: #ffe3e0;
+}
+
+#summary p {
+  background: rgba(255,255,255,0.8);
+  padding: 10px;
+  border-radius: 15px;
+  margin: 10px 0;
+  font-size: 1.1rem;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+/* Mobile friendly */
+@media (max-width: 600px) {
+  .options button, .next {
+    font-size: 1rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+}
+</style>
+  
+  <div class="container">
+    <h1>Princesa, monte seu dia perfeito!</h1>
+    
+    <!-- Abas -->
+    <div class="tabs">
+      <div class="tab active" id="tab1">
+        <h2>Como sei que pro seu dia começar perfeito você precisa estar de pança cheia. Onde você que almoçar?</h2>
+        <div class="options">
+          <button onclick="selectOption('almoço', 'Mocellin')">Mocellin</button>
+          <button onclick="selectOption('almoço', 'Rio Brasa')">Rio Brasa</button>
+          <button onclick="selectOption('almoço', 'Fogo de chão')">Fogo de chão</button>
+        </div>
+        <button class="next" onclick="nextTab(1)">Próximo ➡️</button>
+      </div>
+
+      <div class="tab" id="tab2">
+        <h2>O que você quer fazer pra comemorar seu dia?</h2>
+        <div class="options">
+          <button onclick="selectOption('passeio', 'Kart')">Kart</button>
+          <button onclick="selectOption('passeio', 'Boliche')">Boliche</button>
+          <button onclick="selectOption('passeio', 'Parque')">Parque</button>
+        </div>
+        <button class="next" onclick="nextTab(2)">Próximo ➡️</button>
+      </div>
+
+      <div class="tab" id="tab3">
+        <h2>3. Como quer finalizar o seu dia?</h2>
+        <div class="options">
+          <button onclick="selectOption('final', 'Jantar')">Jantar</button>
+          <button onclick="selectOption('final', 'Pôr do Sol')">Pôr do Sol</button>
+          <button onclick="selectOption('final', 'Casa, pizza e filminho')">Casa, pizza e filminho</button>
+        </div>
+        <button class="next" onclick="nextTab(3)">Próximo ➡️</button>
+      </div>
+
+      <div class="tab" id="tab4">
+        <h2>✨ Seu dia perfeito está pronto! ✨</h2>
+        <div id="summary"></div>
+        <button onclick="restart()">Refazer 💖</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const selections = {};
+
+    function selectOption(category, choice) {
+      selections[category] = choice;
+      // Destaque visual do botão selecionado
+      const buttons = document.querySelectorAll(`#tab${category === 'almoço' ? 1 : category === 'passeio' ? 2 : 3} .options button`);
+      buttons.forEach(btn => btn.classList.remove('selected'));
+      event.target.classList.add('selected');
+    }
+
+    function nextTab(current) {
+      const tabCurrent = document.getElementById(`tab${current}`);
+      const tabNext = document.getElementById(`tab${current + 1}`);
+      tabCurrent.classList.remove('active');
+      tabNext.classList.add('active');
+
+      if (current + 1 === 4) {
+        showSummary();
+      }
+    }
+
+    function showSummary() {
+      const summaryDiv = document.getElementById('summary');
+      summaryDiv.innerHTML = `
+        <p><strong>Almoço:</strong> ${selections.almoço || 'Não escolhido'}</p>
+        <p><strong>Passeio:</strong> ${selections.passeio || 'Não escolhido'}</p>
+        <p><strong>Final do dia:</strong> ${selections.final || 'Não escolhido'}</p>
+      `;
+    }
+
+    function restart() {
+      location.reload();
+    }
+  </script>
+</body>
+</html>
